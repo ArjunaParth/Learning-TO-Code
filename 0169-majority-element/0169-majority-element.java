@@ -1,18 +1,15 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        int majorityCount = nums.length / 2;
+        int candidate = 0;
+        int count = 0;
 
-        for (int i = 0; i < nums.length; i++) {
-            int count = 0;
-            for (int j = 0; j < nums.length; j++) {
-                if (nums[j] == nums[i]) {
-                    count++;
-                }
+        for (int num : nums) {
+            if (count == 0) {
+                candidate = num;
             }
-            if (count > majorityCount) {
-                return nums[i];
-            }
+            count += (num == candidate) ? 1 : -1;
         }
-        return -1; // Won't be reached since a majority element is guaranteed
+
+        return candidate;
     }
 }
