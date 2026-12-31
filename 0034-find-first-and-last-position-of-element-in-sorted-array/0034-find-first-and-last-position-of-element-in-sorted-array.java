@@ -1,20 +1,35 @@
 class Solution {
     public int[] searchRange(int[] nums, int target) {
-        int left = lowerBound(nums, target);
-        if (left == nums.length || nums[left] != target) {
+        int left = 0, right = nums.length;
+        // 1. Find the first index where nums[i] >= target
+        while (left < right) {
+            int mid = left + (right - left) / 2;
+            if (nums[mid] < target) {
+                left = mid + 1;
+            } else {
+                right = mid;
+            }
+        }
+        int start = left;
+
+        // If target isn't in the array, return [-1, -1]
+        if (start == nums.length || nums[start] != target) {
             return new int[]{-1, -1};
         }
-        int right = lowerBound(nums, target + 1) - 1;
-        return new int[]{left, right};
-    }
 
-    private int lowerBound(int[] nums, int target) {
-        int lo = 0, hi = nums.length;
-        while (lo < hi) {
-            int mid = lo + (hi - lo) / 2;
-            if (nums[mid] < target) lo = mid + 1;
-            else hi = mid;
+        // 2. Find the first index where nums[i] > target
+        left = 0;
+        right = nums.length;
+        while (left < right) {
+            int mid = left + (right - left) / 2;
+            if (nums[mid] <= target) {
+                left = mid + 1;
+            } else {
+                right = mid;
+            }
         }
-        return lo;
+        int end = left - 1;
+
+        return new int[]{start, end};
     }
 }
